@@ -1,0 +1,307 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6fb;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.auth-card h2 {
+    color: #252b42;
+}
+
+.auth-card .form-control {
+    height: 46px;
+    border-radius: 8px;
+}
+
+.auth-card .form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+}
+
+.auth-card .btn-primary {
+    height: 46px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.auth-card .btn-primary:hover {
+    opacity: 0.9;
+}
+
+.auth-card a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-card a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+    .auth-card {
+        padding: 25px;
+    }
+}
+
+/* =====================================================================
+   GLOBAL NAVBAR BUTTON VISIBILITY FIX (Fixes ALL Pages at Once)
+   Overrides Bootstrap .btn dark-text defaults on dark Event Hub navbars
+   ===================================================================== */
+
+/* 1. Keep every navbar dark, crisp & readable */
+.eh-navbar,
+.ev-navbar,
+.ed-navbar,
+.ab-navbar,
+.ct-navbar,
+.db-navbar,
+.ae-navbar,
+.ac-navbar,
+.usr-navbar,
+.msg-navbar,
+.cat-navbar,
+.bk-navbar,
+.mp-navbar,
+.pay-navbar,
+.bc-navbar,
+.ts-navbar,
+.ob-navbar,
+.oa-navbar {
+    background: rgba(9, 13, 28, 0.94) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 2. Keep Brand & Nav Links crisp bright white */
+.eh-brand, .ev-brand, .ed-brand, .ab-brand, .ct-brand,
+.db-brand, .ae-brand, .ac-brand, .usr-brand, .msg-brand,
+.cat-brand, .bk-brand, .mp-brand, .pay-brand, .bc-brand,
+.ts-brand, .ob-brand, .oa-brand {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-weight: 600 !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #fde68a !important;
+}
+
+/* 3. Ghost Navbar Buttons (Home, Events, Bookings, Analytics, Login, etc.)
+      Always crisp WHITE text + frosted glass pill */
+.btn.eh-btn-ghost,
+.btn.ev-nav-ghost,
+.btn.ed-nav-ghost,
+.btn.ab-btn-ghost,
+.btn.db-nav-ghost,
+.btn.ae-nav-ghost,
+.btn.ac-nav-ghost,
+.btn.usr-nav-ghost,
+.btn.msg-nav-ghost,
+.btn.cat-nav-ghost,
+.btn.bk-nav-ghost,
+.btn.mp-nav-ghost,
+.btn.pay-nav-ghost,
+.btn.bc-nav-ghost,
+.btn.ts-nav-ghost,
+.btn.ob-nav-ghost,
+.btn.oa-nav-ghost,
+.navbar .btn-outline-light {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: rgba(255, 255, 255, 0.14);
+    --bs-btn-border-color: rgba(255, 255, 255, 0.38);
+    --bs-btn-hover-color: #090d1c;
+    --bs-btn-hover-bg: #fde68a;
+    --bs-btn-hover-border-color: #fde68a;
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.38) !important;
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+    padding: 0.44rem 1.05rem !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn.eh-btn-ghost:hover,
+.btn.ev-nav-ghost:hover,
+.btn.ed-nav-ghost:hover,
+.btn.ab-btn-ghost:hover,
+.btn.db-nav-ghost:hover,
+.btn.ae-nav-ghost:hover,
+.btn.ac-nav-ghost:hover,
+.btn.usr-nav-ghost:hover,
+.btn.msg-nav-ghost:hover,
+.btn.cat-nav-ghost:hover,
+.btn.bk-nav-ghost:hover,
+.btn.mp-nav-ghost:hover,
+.btn.pay-nav-ghost:hover,
+.btn.bc-nav-ghost:hover,
+.btn.ts-nav-ghost:hover,
+.btn.ob-nav-ghost:hover,
+.btn.oa-nav-ghost:hover,
+.navbar .btn-outline-light:hover {
+    color: #090d1c !important;
+    background-color: #fde68a !important;
+    border-color: #fde68a !important;
+    transform: translateY(-1px);
+}
+
+/* 4. Primary Highlight Buttons (Dashboard, Back to Dashboard, Register)
+      Bright golden-amber pill with dark crisp text — impossible to miss */
+.btn.eh-btn-white,
+.btn.ev-nav-white,
+.btn.ed-nav-white,
+.btn.ab-btn-white,
+.btn.ae-nav-white,
+.btn.ac-nav-white,
+.btn.usr-nav-white,
+.btn.msg-nav-white,
+.btn.cat-nav-white,
+.btn.bk-nav-white,
+.btn.mp-nav-white,
+.btn.pay-nav-white,
+.btn.bc-nav-white,
+.btn.ts-nav-white,
+.btn.ob-nav-white,
+.btn.oa-nav-white,
+.navbar .btn-light {
+    --bs-btn-color: #090d1c;
+    --bs-btn-bg: #fbbf24;
+    --bs-btn-border-color: #fbbf24;
+    --bs-btn-hover-color: #090d1c;
+    --bs-btn-hover-bg: #fde68a;
+    --bs-btn-hover-border-color: #fde68a;
+    color: #090d1c !important;
+    background: linear-gradient(135deg, #fde68a, #f59e0b) !important;
+    border: none !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+    padding: 0.46rem 1.15rem !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35) !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn.eh-btn-white:hover,
+.btn.ev-nav-white:hover,
+.btn.ed-nav-white:hover,
+.btn.ab-btn-white:hover,
+.btn.ae-nav-white:hover,
+.btn.ac-nav-white:hover,
+.btn.usr-nav-white:hover,
+.btn.msg-nav-white:hover,
+.btn.cat-nav-white:hover,
+.btn.bk-nav-white:hover,
+.btn.mp-nav-white:hover,
+.btn.pay-nav-white:hover,
+.btn.bc-nav-white:hover,
+.btn.ts-nav-white:hover,
+.btn.ob-nav-white:hover,
+.btn.oa-nav-white:hover,
+.navbar .btn-light:hover {
+    color: #090d1c !important;
+    background: linear-gradient(135deg, #fef3c7, #fbbf24) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.45) !important;
+}
+
+/* 5. Logout Button (Dashboard) — Crisp bright RED pill with white text */
+button.db-nav-white,
+a.db-nav-white {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: #ef4444;
+    --bs-btn-border-color: #ef4444;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #f43f5e, #dc2626) !important;
+    border: none !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+    padding: 0.46rem 1.15rem !important;
+    white-space: nowrap !important;
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.38) !important;
+    transition: all 0.2s ease !important;
+}
+
+button.db-nav-white:hover,
+a.db-nav-white:hover {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #fb7185, #ef4444) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.5) !important;
+}
+
+/* 6. Make sure icons inside navbar buttons always match the button text */
+.navbar .btn i,
+.navbar .nav-link i {
+    color: inherit !important;
+}
+
+/* 7. Keep the Dashboard user pill crisp white */
+.db-user-pill {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+.db-user-name {
+    color: #ffffff !important;
+}
+
+/* 8. Ensure Navbar Toggler icon is visible on mobile */
+.navbar-dark .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.38) !important;
+}
+
+/* Global icon-in-input padding fix across all pages */
+.ev-input-wrap .ev-input,
+.ct-input-wrap .ct-input,
+.ae-input-wrap .ae-input,
+.ac-input-wrap .ac-input,
+.usr-input-wrap .usr-input,
+.ts-input-wrap .ts-input {
+    padding-left: 2.85rem !important;
+}
+
+.ev-input-wrap > i,
+.ct-input-wrap > i,
+.ae-input-wrap > i,
+.ac-input-wrap > i,
+.usr-input-wrap > i,
+.ts-input-wrap > i {
+    left: 15px !important;
+    z-index: 5 !important;
+    pointer-events: none !important;
+}

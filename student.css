@@ -1,0 +1,414 @@
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+    color: #333;
+}
+
+/* ===== Container ===== */
+.container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 760px;
+    border-radius: 16px;
+    padding: 36px 40px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== Header ===== */
+.form-header {
+    text-align: center;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f5;
+}
+
+.logo {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+.form-header h1 {
+    font-size: 28px;
+    color: #4a3f9f;
+    margin-bottom: 6px;
+}
+
+.form-header p {
+    color: #777;
+    font-size: 15px;
+}
+
+/* ===== Section Headings ===== */
+h3 {
+    font-size: 18px;
+    color: #4a3f9f;
+    margin: 28px 0 16px;
+    padding-left: 12px;
+    border-left: 4px solid #764ba2;
+}
+
+/* ===== Layout ===== */
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-row .form-group {
+    margin-bottom: 0;
+}
+
+/* ===== Labels ===== */
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 6px;
+}
+
+/* ===== Inputs ===== */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #333;
+    background: #fafafd;
+    border: 1.5px solid #d8d8e5;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #aaa;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #a99ce0;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #764ba2;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.15);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Validation feedback (only after user interacts) */
+input:not(:placeholder-shown):invalid,
+textarea:not(:placeholder-shown):invalid {
+    border-color: #e55353;
+}
+
+input:not(:placeholder-shown):valid,
+textarea:not(:placeholder-shown):valid {
+    border-color: #3cb371;
+}
+
+/* ===== Gender Radio Buttons ===== */
+.gender-options {
+    display: flex;
+    gap: 18px;
+    padding: 11px 0;
+}
+
+.gender-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.gender-options input[type="radio"] {
+    accent-color: #764ba2;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* ===== Terms Checkbox ===== */
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0 8px;
+    padding: 12px 14px;
+    background: #f5f3fc;
+    border-radius: 8px;
+}
+
+.terms input[type="checkbox"] {
+    accent-color: #764ba2;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.terms label {
+    margin-bottom: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* ===== Buttons ===== */
+.buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.buttons button {
+    flex: 1;
+    padding: 13px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.25s, background 0.25s;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
+}
+
+.reset-btn {
+    background: #eeeef5;
+    color: #555;
+}
+
+.reset-btn:hover {
+    background: #e0e0ee;
+    transform: translateY(-2px);
+}
+
+.buttons button:active {
+    transform: translateY(0);
+}
+
+/* ===== Footer ===== */
+.footer-text {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #888;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+    .container {
+        padding: 26px 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .form-row .form-group {
+        margin-bottom: 0;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .form-header h1 {
+        font-size: 24px;
+    }
+}
+
+/* ===== Day 9: Dynamic Student Dashboard ===== */
+
+.message {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #4a3f9f;
+    overflow-wrap: anywhere;
+}
+
+.records-section {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 2px solid #f0f0f5;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    padding: 20px;
+    background: #f5f3fc;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-card span {
+    color: #666;
+    font-size: 14px;
+}
+
+.stat-card strong {
+    font-size: 28px;
+    color: #4a3f9f;
+}
+
+.search-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.api-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.api-actions button {
+    padding: 11px 15px;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.api-btn {
+    background: #4a3f9f;
+    color: white;
+}
+
+.api-btn:hover {
+    background: #382e82;
+}
+
+.api-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+    border: 1px solid #eceaf4;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    font-size: 14px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #eceaf4;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #f5f3fc;
+    color: #4a3f9f;
+}
+
+tbody tr:hover {
+    background: #faf9ff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.delete-btn {
+    background: #ffebeb;
+    color: #b42318;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 10px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.delete-btn:hover {
+    background: #ffdada;
+}
+
+.footer-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #888;
+    font-size: 13px;
+}
+
+@media (max-width: 640px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .search-row {
+        grid-template-columns: 1fr;
+    }
+
+    .api-actions {
+        flex-direction: column;
+    }
+
+    .api-actions button {
+        width: 100%;
+    }
+}

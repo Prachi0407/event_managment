@@ -1,0 +1,585 @@
+/* =========================================
+   REGISTER PAGE - EVENT HUB
+   Premium Purple / Blue Theme
+========================================= */
+
+.au-page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(124, 58, 237, 0.12), transparent 30%),
+        radial-gradient(circle at 90% 90%, rgba(59, 130, 246, 0.12), transparent 30%),
+        #f3f5fb;
+    font-family: inherit;
+}
+
+.au-shell {
+    width: 100%;
+    max-width: 1180px;
+    min-height: 760px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 26px;
+    box-shadow: 0 25px 80px rgba(35, 30, 75, 0.13);
+}
+
+/* =========================================
+   LEFT VISUAL PANEL
+========================================= */
+
+.au-visual {
+    position: relative;
+    min-height: 760px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #211052 0%, #40208b 48%, #284db4 100%);
+    color: #fff;
+}
+
+.au-visual::before {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    top: -190px;
+    right: -180px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    filter: blur(2px);
+}
+
+.au-visual::after {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    bottom: -190px;
+    left: -160px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.25);
+    filter: blur(5px);
+}
+
+.au-visual-beams {
+    position: absolute;
+    inset: 0;
+    opacity: 0.25;
+    background: repeating-linear-gradient(
+        125deg,
+        transparent 0,
+        transparent 75px,
+        rgba(255, 255, 255, 0.09) 76px,
+        transparent 78px
+    );
+    pointer-events: none;
+}
+
+.au-visual-orbs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.au-orb {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    filter: blur(1px);
+}
+
+.au-orb-1 {
+    width: 190px;
+    height: 190px;
+    top: 18%;
+    right: -70px;
+    background: rgba(167, 139, 250, 0.18);
+    box-shadow: 0 0 80px rgba(167, 139, 250, 0.2);
+}
+
+.au-orb-2 {
+    width: 110px;
+    height: 110px;
+    bottom: 20%;
+    left: -35px;
+    background: rgba(96, 165, 250, 0.2);
+    box-shadow: 0 0 60px rgba(96, 165, 250, 0.2);
+}
+
+.au-visual-scene {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: 5%;
+    bottom: 10%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, 0.025),
+        0 0 0 75px rgba(255, 255, 255, 0.02);
+    pointer-events: none;
+}
+
+.au-visual-inner {
+    position: relative;
+    z-index: 2;
+    min-height: 760px;
+    padding: 42px 48px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.au-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    color: #fff;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    transition: 0.25s ease;
+}
+
+.au-brand:hover {
+    color: #ddd6fe;
+    transform: translateY(-2px);
+}
+
+.au-brand-mark {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #a78bfa, #6366f1);
+    color: #fff;
+    font-size: 21px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.au-visual-body {
+    max-width: 470px;
+    margin: 35px 0;
+}
+
+.au-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 15px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e9ddff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    backdrop-filter: blur(10px);
+}
+
+.au-visual-title {
+    max-width: 470px;
+    margin-bottom: 20px;
+    font-size: clamp(34px, 4vw, 48px);
+    line-height: 1.17;
+    font-weight: 850;
+    letter-spacing: -1.7px;
+    color: #fff;
+}
+
+.au-text-gradient {
+    background: linear-gradient(90deg, #c4b5fd, #93c5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.au-visual-sub {
+    max-width: 440px;
+    margin-bottom: 32px;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.au-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.au-perks li {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.au-perk-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.13);
+    color: #c4b5fd;
+    font-size: 16px;
+}
+
+.au-visual-foot {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    letter-spacing: 0.3px;
+}
+
+/* =========================================
+   RIGHT FORM PANEL
+========================================= */
+
+.au-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 38px 48px;
+    background: #fff;
+}
+
+.au-form-wrap {
+    width: 100%;
+    max-width: 440px;
+}
+
+.au-back-link {
+    display: inline-flex;
+    align-items: center;
+    color: #77758a;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.au-back-link:hover {
+    color: #6d45d8;
+    transform: translateX(-3px);
+}
+
+.au-mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #30205d;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.au-brand-mark-sm {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.au-card {
+    width: 100%;
+    padding: 32px;
+    border: 1px solid #eeeaf7;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(48, 32, 93, 0.055);
+}
+
+.au-card-header {
+    text-align: center;
+}
+
+.au-login-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #ede9fe, #dbeafe);
+    color: #7046d5;
+    font-size: 24px;
+}
+
+.au-title {
+    margin-bottom: 8px;
+    color: #25213b;
+    font-size: 27px;
+    font-weight: 850;
+    letter-spacing: -0.8px;
+}
+
+.au-subtitle {
+    color: #88869a;
+    font-size: 13px;
+}
+
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+.au-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #38334d;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.au-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.au-input-icon {
+    position: absolute;
+    left: 15px;
+    z-index: 2;
+    color: #9287b1;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.au-input {
+    min-height: 49px;
+    padding: 11px 15px 11px 43px;
+    border: 1px solid #e7e3ef;
+    border-radius: 11px;
+    background: #faf9fd;
+    color: #302b45;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.au-input::placeholder {
+    color: #aaa6b7;
+}
+
+.au-input:focus {
+    border-color: #9675e8;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(124, 88, 220, 0.1);
+    outline: none;
+}
+
+.au-input-pw {
+    padding-right: 48px;
+}
+
+.au-pw-toggle {
+    position: absolute;
+    right: 12px;
+    z-index: 3;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #89849c;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.au-pw-toggle:hover {
+    background: #eee9fb;
+    color: #7046d5;
+}
+
+.au-form-wrap .text-muted {
+    color: #9692a3 !important;
+    font-size: 11px;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.au-submit-btn {
+    min-height: 50px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #7044d6, #4e63dc);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+    box-shadow: 0 9px 20px rgba(103, 75, 208, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.au-submit-btn:hover:not(:disabled) {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 13px 26px rgba(103, 75, 208, 0.3);
+}
+
+.au-submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.au-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   LOGIN LINK / DIVIDER
+========================================= */
+
+.au-divider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 25px 0 19px;
+    color: #aaa6b6;
+    font-size: 11px;
+}
+
+.au-divider::before,
+.au-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #eeeaf3;
+}
+
+.au-divider span {
+    padding: 0 13px;
+}
+
+.au-switch {
+    color: #858194;
+    font-size: 12px;
+}
+
+.au-switch-link {
+    color: #7046d5;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.au-switch-link:hover {
+    color: #4930a7;
+    text-decoration: underline;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991px) {
+    .au-page {
+        padding: 18px;
+    }
+
+    .au-shell {
+        max-width: 560px;
+        min-height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .au-visual {
+        display: none;
+    }
+
+    .au-form-panel {
+        padding: 35px 30px;
+    }
+
+    .au-form-wrap {
+        max-width: 440px;
+    }
+}
+
+@media (max-width: 576px) {
+    .au-page {
+        min-height: 100vh;
+        padding: 0;
+        align-items: stretch;
+        background: #fff;
+    }
+
+    .au-shell {
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .au-form-panel {
+        padding: 24px 18px;
+        align-items: flex-start;
+    }
+
+    .au-form-wrap {
+        margin: auto 0;
+    }
+
+    .au-card {
+        padding: 25px 19px;
+        border-radius: 17px;
+        box-shadow: 0 8px 30px rgba(48, 32, 93, 0.07);
+    }
+
+    .au-title {
+        font-size: 24px;
+    }
+
+    .au-login-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 21px;
+    }
+
+    .au-back-link {
+        font-size: 12px;
+    }
+
+    .au-input {
+        min-height: 47px;
+    }
+
+    .au-submit-btn {
+        min-height: 48px;
+    }
+}
+
+@media (max-width: 360px) {
+    .au-form-panel {
+        padding: 18px 12px;
+    }
+
+    .au-card {
+        padding: 22px 15px;
+    }
+
+    .au-title {
+        font-size: 22px;
+    }
+}

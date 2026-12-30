@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration System</title>
+    <link rel="stylesheet" href="student.css">
+
+    <script src="student.js" defer></script>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="form-header">
+            <div class="logo">🎓</div>
+            <h1>Student Registration</h1>
+            <p>Register today to begin your academic journey!</p>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="studentForm">
+
+            <h3>Personal Information</h3>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name *</label>
+                    <input type="text" id="firstName"
+                           placeholder="Enter first name"
+                           maxlength="60" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name *</label>
+                    <input type="text" id="lastName"
+                           placeholder="Enter last name"
+                           maxlength="60" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" id="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender *</label>
+
+                    <div class="gender-options">
+                        <label>
+                            <input type="radio" name="gender"
+                                   value="Male" required> Male
+                        </label>
+
+                        <label>
+                            <input type="radio" name="gender"
+                                   value="Female"> Female
+                        </label>
+
+                        <label>
+                            <input type="radio" name="gender"
+                                   value="Other"> Other
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Contact Information</h3>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email"
+                           placeholder="example@gmail.com"
+                           maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Number *</label>
+                    <input type="tel" id="phone"
+                           placeholder="Enter 10-digit mobile number"
+                           pattern="[0-9]{10}"
+                           maxlength="10" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Full Address *</label>
+                <textarea id="address" rows="3"
+                          maxlength="300"
+                          placeholder="Enter your full address"
+                          required></textarea>
+            </div>
+
+            <h3>Academic Information</h3>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="course">Select Course *</label>
+
+                    <select id="course" required>
+                        <option value="">Choose your course</option>
+                        <option value="BCA">BCA</option>
+                        <option value="BSc IT">B.Sc. IT</option>
+                        <option value="BTech">B.Tech</option>
+                        <option value="MCA">MCA</option>
+                        <option value="MBA">MBA</option>
+                        <option value="BCom">B.Com</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="year">Academic Year *</label>
+
+                    <select id="year" required>
+                        <option value="">Select year</option>
+                        <option value="First Year">First Year</option>
+                        <option value="Second Year">Second Year</option>
+                        <option value="Third Year">Third Year</option>
+                        <option value="Fourth Year">Fourth Year</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="previousSchool">
+                    Previous School / College
+                </label>
+
+                <input type="text" id="previousSchool"
+                       maxlength="100"
+                       placeholder="Enter previous institution name">
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+
+                <label for="terms">
+                    I confirm that the information provided is correct.
+                </label>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="submit-btn">
+                    Register Now
+                </button>
+
+                <button type="reset" class="reset-btn">
+                    Clear Form
+                </button>
+            </div>
+
+            <p id="formMessage" class="message"
+               role="status" aria-live="polite"></p>
+
+        </form>
+
+        <!-- Dynamic Dashboard -->
+        <section class="records-section">
+
+            <h3>Student Dashboard</h3>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Total Students</span>
+                    <strong id="totalStudents">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Courses Available</span>
+                    <strong id="totalCourses">0</strong>
+                </div>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-row">
+                <input type="search" id="searchInput"
+                       placeholder="Search by name or email..."
+                       aria-label="Search students">
+
+                <select id="courseFilter" aria-label="Filter by course">
+                    <option value="All">All Courses</option>
+                    <option value="BCA">BCA</option>
+                    <option value="BSc IT">B.Sc. IT</option>
+                    <option value="BTech">B.Tech</option>
+                    <option value="MCA">MCA</option>
+                    <option value="MBA">MBA</option>
+                    <option value="BCom">B.Com</option>
+                </select>
+            </div>
+
+            <div class="api-actions">
+                <button type="button" id="loadApiBtn"
+                        class="api-btn">
+                    Load Sample API Students
+                </button>
+
+                <button type="button" id="showAllBtn"
+                        class="reset-btn">
+                    Show All Students
+                </button>
+            </div>
+
+            <p id="apiMessage" class="message"
+               role="status" aria-live="polite"></p>
+
+            <!-- Dynamic table -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Academic Year</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable"></tbody>
+                </table>
+            </div>
+
+            <p id="recordMessage" class="message"
+               role="status" aria-live="polite"></p>
+
+        </section>
+
+        <div class="footer-text">
+            Student Registration System | Advanced JavaScript — Day 9
+        </div>
+
+    </div>
+
+</body>
+</html>
